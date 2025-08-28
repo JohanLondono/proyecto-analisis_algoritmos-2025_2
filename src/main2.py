@@ -1,7 +1,5 @@
-# src/main.py
-
 # 1. Importa la nueva función al principio del archivo
-from scraping.scrapers import scrape_sciencedirect, scrape_ieee
+from scraping.scrapers import scrape_acm, scrape_ieee
 from processing.data_reader import load_and_normalize_bib_files
 from processing.data_cleaner import unify_and_deduplicate
 import os
@@ -12,6 +10,7 @@ PROCESSED_DATA_DIR = 'data/processed'
 UNIQUE_ENTRIES_FILE = f'{PROCESSED_DATA_DIR}/unique_entries.csv'
 DUPLICATE_ENTRIES_FILE = f'{PROCESSED_DATA_DIR}/duplicate_entries.csv'
 
+# Actualizar la consulta de búsqueda si es necesario
 SEARCH_QUERY = "generative artificial intelligence"
 
 
@@ -36,9 +35,8 @@ def main():
     print("\n[Paso 1/3] Descargando archivos de bases de datos...")
     
     # Llama a las funciones de scraping que necesites. Puedes comentar las que no quieras usar.
-    scrape_sciencedirect(SEARCH_QUERY, RAW_DATA_DIR)
+    #scrape_acm(SEARCH_QUERY, RAW_DATA_DIR)
     scrape_ieee(SEARCH_QUERY, RAW_DATA_DIR)
-    # scrape_acm(SEARCH_QUERY, RAW_DATA_DIR) # Comentado como ejemplo
     
     print("\n--- Proceso de descarga finalizado. ---")
 
