@@ -1,0 +1,20 @@
+# Manipulación y análisis de datos
+pandas
+
+# Lectura de archivos bibliográficos
+bibtexparser
+
+# Computación científica y numérica (especialmente para clustering)
+numpy
+scikit-learn
+
+# Procesamiento de Lenguaje Natural (para los abstracts)
+nltk
+
+# Visualización de datos
+matplotlib
+scipy
+
+# Web Scraping
+selenium
+webdriver-manager

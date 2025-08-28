@@ -1,0 +1,192 @@
+Esta estructura organiza el código por funcionalidad, lo que facilita el mantenimiento y la escalabilidad. 
+Es muy similar a la del proyecto de ejemplo, pero adaptada a tus necesidades específicas.
+
+nuevo_proyecto_analisis/
+├── data/
+│   ├── raw/              # Aquí guardas los archivos BibTeX/RIS originales
+│   ├── processed/        # Para el dataset unificado y limpio
+│   └── results/
+│       ├── sorting/      # Gráficos de rendimiento de ordenamiento
+│       └── clustering/   # Dendrogramas y resultados de clustering
+│
+├── src/
+│   ├── algorithms/         # Implementaciones puras de los algoritmos
+│   │   ├── __init__.py
+│   │   ├── sorting/
+│   │   │   ├── __init__.py
+│   │   │   ├── insertion_sort.py
+│   │   │   ├── merge_sort.py
+│   │   │   └── quick_sort.py
+│   │   └── clustering/
+│   │       ├── __init__.py
+│   │       ├── agglomerative.py
+│   │       └── divisive.py
+│   │
+│   ├── analysis/           # Módulos que USAN los algoritmos para analizar datos
+│   │   ├── __init__.py
+│   │   ├── sorting_performance.py    # Mide tiempos y memoria de los algoritmos de ordenamiento
+│   │   └── clustering_analysis.py  # Realiza el análisis de clustering
+│   │
+│   ├── processing/         # Módulos para leer, limpiar y preparar los datos
+│   │   ├── __init__.py
+│   │   ├── data_reader.py      # Lee archivos .bib y .ris
+│   │   ├── data_cleaner.py     # Elimina duplicados y maneja datos faltantes
+│   │   └── text_preprocessor.py # Prepara los abstracts para el clustering (vectorización)
+│   │
+│   ├── visualization/      # Generación de gráficos y visualizaciones
+│   │   ├── __init__.py
+│   │   └── plotter.py          # Funciones para crear dendrogramas, gráficos de barras, etc.
+│   │
+│   └── main.py             # Punto de entrada principal que orquesta todo el proceso
+│
+├── requirements.txt        # Lista de dependencias de Python
+└── README.md               # Documentación del proyecto
+
+
+Dependencias Clave (requirements.txt) y su Función
+Aquí están las librerías que te recomiendo y por qué cada una es fundamental para tu proyecto.
+
+# requirements.txt
+
+# Manipulación y análisis de datos
+pandas
+
+# Lectura de archivos bibliográficos
+bibtexparser
+
+# Computación científica y numérica (especialmente para clustering)
+numpy
+scikit-learn
+
+# Procesamiento de Lenguaje Natural (para los abstracts)
+nltk
+
+# Visualización de datos
+matplotlib
+scipy
+
+# Web Scraping
+selenium
+webdriver-manager
+
+
+Explicación de cada dependencia:
+pandas
+
+¿Qué es? Es la librería estándar de facto en Python para la manipulación y el análisis de datos. Su estructura principal es el DataFrame, una tabla de datos en memoria.
+¿Cómo funciona y para qué la usarás?
+Después de leer los archivos BibTeX con bibtexparser, cargarás esos datos en un DataFrame de pandas.
+Usarás funciones de pandas para:
+Limpiar datos: df.dropna() para eliminar filas sin datos.
+Eliminar duplicados: df.drop_duplicates(subset=['title', 'author']) para encontrar y eliminar artículos repetidos.
+Calcular estadísticas: df['author'].value_counts() para contar publicaciones por autor o df.groupby('year').size() para agrupar por año.
+bibtexparser
+
+¿Qué es? Una librería especializada en leer y escribir archivos de bibliografía en formato BibTeX (.bib).
+¿Cómo funciona y para qué la usarás?
+La usarás en src/processing/data_reader.py para abrir los archivos .bib que descargues.
+Convierte cada entrada del archivo (cada @article, @inproceedings, etc.) en un diccionario de Python, lo que facilita enormemente su manipulación. Ejemplo: {'title': '...', 'author': '...', 'year': '...'}.
+numpy
+
+¿Qué es? Es la librería fundamental para la computación numérica en Python. Proporciona un objeto de array multidimensional muy eficiente.
+¿Cómo funciona y para qué la usarás?
+scikit-learn y scipy dependen de NumPy. Cuando conviertas los resúmenes (abstracts) en vectores numéricos, estos serán almacenados en arrays de NumPy.
+Es la base para cualquier operación matemática o matricial que necesites, especialmente en el clustering.
+scikit-learn
+
+¿Qué es? Es una de las librerías más importantes para el Machine Learning en Python.
+¿Cómo funciona y para qué la usarás?
+Procesamiento de texto: La usarás para convertir los resúmenes en vectores numéricos que los algoritmos puedan entender. La técnica más común es TF-IDF (TfidfVectorizer), que valora las palabras no solo por su frecuencia, sino también por su importancia en el conjunto de documentos.
+Clustering: Contiene una implementación optimizada del clustering aglomerativo (AgglomerativeClustering), que puedes usar como referencia o directamente para tu análisis.
+Métricas: Te permite calcular la distancia (similitud) entre los documentos de manera eficiente (pairwise_distances).
+nltk (Natural Language Toolkit)
+
+¿Qué es? Una librería para el Procesamiento del Lenguaje Natural (PLN).
+¿Cómo funciona y para qué la usarás?
+La usarás en src/processing/text_preprocessor.py para "limpiar" el texto de los resúmenes antes de convertirlos en vectores. Las tareas típicas son:
+Tokenization: Dividir el texto en palabras.
+Stop Words Removal: Eliminar palabras comunes que no aportan significado (como "the", "a", "is" en inglés, o "el", "la", "y" en español).
+Stemming/Lemmatization: Reducir las palabras a su raíz (p. ej., "computación" y "computacional" se convierten en "comput").
+matplotlib
+
+¿Qué es? Es la librería más popular para crear gráficos y visualizaciones estáticas en Python.
+¿Cómo funciona y para qué la usarás?
+La usarás en src/visualization/plotter.py para:
+Crear gráficos de barras para las estadísticas (ej. top autores).
+Generar gráficos de líneas para comparar el rendimiento (tiempo vs. tamaño de entrada) de tus algoritmos de ordenamiento.
+Dibujar los dendrogramas resultantes del clustering.
+scipy
+
+¿Qué es? Una librería para computación científica y técnica, construida sobre NumPy.
+¿Cómo funciona y para qué la usarás?
+Su módulo scipy.cluster.hierarchy es esencial para el clustering jerárquico. Proporciona funciones para:
+linkage: Realiza el clustering aglomerativo y genera la matriz de enlaces necesaria para el dendrograma.
+dendrogram: Toma la matriz de linkage y dibuja el dendrograma usando matplotlib.
+
+SELENIUM:
+
+Interactuar con sitios web complejos. Este proceso se llama Web Scraping.
+
+Para lograrlo, usaremos una librería llamada Selenium, que nos permite controlar un navegador web (como Chrome) mediante código. 
+Es la herramienta adecuada porque estas páginas cargan su contenido de forma dinámica con JavaScript.
+
+Advertencia importante: Los scripts de scraping son frágiles. Si ScienceDirect o ACM cambian el diseño de su página (algo que ocurre con frecuencia), el script dejará de funcionar y necesitará ser actualizado. Además, 
+el proceso puede ser lento y está sujeto a medidas de seguridad como CAPTCHAs, que podrían detener la automatización.
+
+SOLUCION SCRAPPING CON LOGIN:
+
+Solución Recomendada: El Enfoque "Semi-Automático" (Manual Login)
+La idea es dividir el proceso: tú te encargas del login manualmente y dejas que el script haga el trabajo repetitivo de buscar y descargar.
+
+¿Cómo funcionaría?
+
+El script abre el navegador y te lleva a la página de inicio de sesión de la biblioteca de tu universidad.
+El script se pausa y te pide que inicies sesión.
+Tú, manualmente, introduces tu usuario y contraseña.
+Una vez que has iniciado sesión y estás en el portal de la base de datos, vuelves a la terminal y presionas "Enter".
+El script continúa desde ese punto, ya autenticado, y comienza a realizar las búsquedas y descargas.
+Ventajas:
+
+Seguro: No guardas tus credenciales en el código.
+Robusto: Evita los complejos flujos de redirección del login.
+Cumple las normas: Es menos probable que se considere una actividad maliciosa
+
+¿QUE ES UN SELECTOR?
+Un "selector" es como una dirección que le dice al script dónde hacer clic en una página web. 
+Los desarrolladores de los sitios (como ScienceDirect y IEEE) a menudo cambian el diseño y el código, 
+por lo que las "direcciones" de los botones que teníamos ya no son válidas.
+
+Usaremos las Herramientas de Desarrollador de tu navegador para encontrar las nuevas direcciones.
+
+
+ERRORES AL GUARDAR ARCHIVO BIGTEXT:
+Problema 1: Error con el campo 'ID'
+El primer error que solucionamos fue Error al guardar los archivos BibTeX: 'ID'. Este error ocurría porque la biblioteca bibtexparser espera que ciertos campos clave tengan nombres específicos en mayúsculas:
+
+La biblioteca requiere que el campo que identifica el tipo de entrada sea ENTRYTYPE (no entrytype)
+También requiere que el identificador de la entrada sea ID (no id)
+La solución fue modificar la función write_bibtex_file para renombrar automáticamente estos campos:
+
+# Renombrar las columnas 'entrytype' e 'id' a mayúsculas para que bibtexparser las reconozca.
+rename_map = {}
+if 'entrytype' in df_cleaned.columns:
+    rename_map['entrytype'] = 'ENTRYTYPE'
+if 'id' in df_cleaned.columns:
+    rename_map['id'] = 'ID'
+
+if rename_map:
+    df_cleaned = df_cleaned.rename(columns=rename_map)
+
+Problema 2: Error con el tipo de datos
+El segundo error que solucionamos fue Error al guardar los archivos BibTeX: The field abbrev_source_title in entry 10000326 must be a string. Este error ocurría porque bibtexparser espera que todos los valores de los campos sean cadenas de texto (strings), pero pandas infería algunos valores como números, booleanos u otros tipos.
+
+La solución fue agregar código para convertir todos los valores a strings antes de escribir el archivo BibTeX:
+
+# Asegurarse de que todos los valores de los campos sean strings, que es lo que bibtexparser espera.
+# Se excluyen las columnas especiales 'ENTRYTYPE' e 'ID'.
+special_cols = ['ENTRYTYPE', 'ID']
+field_cols = [col for col in df_cleaned.columns if col not in special_cols]
+
+for col in field_cols:
+    # Convertir todo a string, excepto los valores None
+    df_cleaned[col] = df_cleaned[col].apply(lambda x: str(x) if x is not None else None)
