@@ -78,7 +78,7 @@ gensim  # Para Word2Vec y modelos de embedding de palabras
 sentence-transformers  # Para modelos BERT de embedding de frases
 torch  # Dependencia de sentence-transformers (se instalará automáticamente)
 transformers  # Biblioteca de Hugging Face para modelos de lenguaje (se instalará automáticamente)
-
+gensim  # Para Word2Vec (ya incluido arriba)
 
 Explicación de cada dependencia:
 
@@ -399,3 +399,121 @@ Revise los resultados en el directorio de salida especificado.
 Este sistema proporciona una herramienta completa para entender la similitud textual entre 
 abstracts de artículos científicos, utilizando tanto métodos clásicos como técnicas avanzadas 
 de IA.
+
+Requerimiento 3: Análisis de Frecuencia de Palabras en Abstracts
+Para implementar el análisis de frecuencia de palabras en los abstracts y generar palabras asociadas, crearemos nuevos módulos en el proyecto. Explicaré cada uno de los archivos y algoritmos detalladamente.
+
+Paso a paso:
+Crear un módulo para análisis de frecuencia de palabras
+Implementar algoritmos para extracción de palabras clave
+Crear funciones para evaluación de precisión
+Desarrollar una interfaz para visualizar los resultados
+
+Explicación detallada del funcionamiento de los algoritmos
+Análisis de Frecuencia de Palabras (WordFrequencyAnalyzer class)
+1. Preprocesamiento del texto
+Función: preprocess_text()
+Objetivo: Preparar el texto para análisis, eliminando ruido y normalizando palabras
+Algoritmo:
+Convertir todo a minúsculas para uniformidad
+Eliminar caracteres no alfabéticos (números, puntuación)
+Tokenizar el texto en palabras individuales
+Eliminar stopwords (palabras comunes como "the", "a", etc.)
+Lematizar las palabras (convertir a su forma base)
+2. Cálculo de frecuencia de palabras de categoría
+Función: find_frequency_for_category()
+Objetivo: Contar cuántas veces aparecen las palabras de interés en los abstracts
+Algoritmo:
+Preprocesar las palabras de categoría (lematizar, etc.)
+Para cada abstract:
+Convertir a minúsculas
+Buscar ocurrencias de cada palabra de categoría
+Contar frecuencias usando expresiones regulares para asegurar que se encuentran palabras completas
+3. Extracción de palabras asociadas
+Función: extract_associated_words()
+
+Objetivo: Encontrar palabras relacionadas con la categoría usando diferentes métodos
+
+Métodos implementados:
+
+a) TF-IDF (Term Frequency-Inverse Document Frequency)
+Funcionamiento:
+Representa cada abstract como un vector donde cada dimensión es una palabra
+Pondera las palabras según su frecuencia en el documento y rareza en todo el corpus
+Las palabras con mayor puntuación TF-IDF son más características/relevantes
+Fortalezas: Identifica palabras distintivas del corpus
+b) Análisis de Bigramas
+Funcionamiento:
+Encuentra pares de palabras que aparecen juntas con frecuencia significativa
+Utiliza la métrica PMI (Pointwise Mutual Information) para medir la asociación
+Extrae palabras que forman bigramas con palabras de la categoría
+Fortalezas: Identifica palabras que co-ocurren con los términos de interés
+c) Word Embeddings (Word2Vec)
+Funcionamiento:
+Utiliza un modelo pre-entrenado que representa palabras como vectores semánticos
+Calcula la similitud entre cada palabra del corpus y las palabras de categoría
+Selecciona palabras con mayor similitud semántica promedio
+Fortalezas: Capta relaciones semánticas más profundas, incluso si las palabras no aparecen juntas
+4. Evaluación de precisión
+Función: evaluate_precision()
+
+Objetivo: Determinar qué tan precisas son las palabras asociadas encontradas
+
+Métodos implementados:
+
+a) Evaluación basada en Word2Vec
+Funcionamiento:
+Calcula la similitud semántica entre cada palabra asociada y las palabras de categoría
+Promedia las similitudes para obtener una puntuación global
+Ventaja: Considera el significado semántico, no solo la forma
+b) Evaluación basada en Jaccard (método de respaldo)
+Funcionamiento:
+Mide la superposición de caracteres entre las palabras asociadas y las palabras de categoría
+Utiliza el coeficiente de Jaccard: |A∩B| / |A∪B|
+Ventaja: Método simple que no requiere modelos pre-entrenados
+Explicación de los archivos generados
+1. word_frequency.py
+Este es el núcleo de la implementación, una clase reutilizable para análisis de frecuencia de palabras. Contiene todos los algoritmos descritos anteriormente, además de funciones para visualización. Está diseñado para ser flexible y extensible para futuros análisis.
+
+2. word_frequency_analyzer.py
+Este script implementa el flujo principal de trabajo para el Requerimiento 3:
+
+Carga los artículos desde un archivo CSV
+Inicializa el analizador de frecuencia
+Calcula frecuencias para las palabras de la categoría especificada
+Extrae palabras asociadas utilizando múltiples métodos
+Evalúa la precisión de cada método
+Genera visualizaciones y guarda los resultados
+3. run_word_frequency_analysis.py
+Un script simple para ejecutar el análisis desde la línea de comandos. Facilita el uso del analizador sin necesidad de editar código.
+
+Resultados generados
+La herramienta genera varios resultados que ayudan a entender la frecuencia y relaciones entre palabras:
+
+Archivo JSON con análisis completo:
+
+Frecuencia de cada palabra de la categoría
+Palabras asociadas encontradas por cada método
+Puntuaciones de precisión
+Método con mejor desempeño
+Visualizaciones:
+
+Gráfico de barras de frecuencia de palabras de categoría
+Gráficos de palabras asociadas encontradas por cada método
+Comparativa visual de los diferentes métodos
+Cómo ejecutar el análisis
+Para analizar la frecuencia de palabras en los abstracts:
+
+Asegúrese de tener todas las dependencias instaladas:
+
+Ejecute el script desde la línea de comandos:
+
+Opcionalmente, especifique un archivo CSV diferente:
+
+Revise los resultados generados en el directorio de salida 
+(por defecto: word_frequency_results).
+
+Este análisis proporciona información valiosa sobre la frecuencia 
+de términos relacionados con "Concepts of Generative AI in Education" 
+en la literatura científica, además de descubrir nuevas palabras 
+asociadas que podrían no ser evidentes a simple vista.
