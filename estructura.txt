@@ -64,13 +64,24 @@ nltk
 # Visualización de datos
 matplotlib
 scipy
+seaborn  # Visualizaciones estadísticas avanzadas para los mapas de calor y gráficos de distribución
 
 # Web Scraping
 selenium
 webdriver-manager
 
+# Análisis de Similitud Textual - Modelos Clásicos
+regex  # Procesamiento avanzado de expresiones regulares
+
+# Análisis de Similitud Textual - Modelos de IA
+gensim  # Para Word2Vec y modelos de embedding de palabras
+sentence-transformers  # Para modelos BERT de embedding de frases
+torch  # Dependencia de sentence-transformers (se instalará automáticamente)
+transformers  # Biblioteca de Hugging Face para modelos de lenguaje (se instalará automáticamente)
+
 
 Explicación de cada dependencia:
+
 pandas
 
 ¿Qué es? Es la librería estándar de facto en Python para la manipulación y el análisis de datos. Su estructura principal es el DataFrame, una tabla de datos en memoria.
@@ -80,18 +91,21 @@ Usarás funciones de pandas para:
 Limpiar datos: df.dropna() para eliminar filas sin datos.
 Eliminar duplicados: df.drop_duplicates(subset=['title', 'author']) para encontrar y eliminar artículos repetidos.
 Calcular estadísticas: df['author'].value_counts() para contar publicaciones por autor o df.groupby('year').size() para agrupar por año.
+
 bibtexparser
 
 ¿Qué es? Una librería especializada en leer y escribir archivos de bibliografía en formato BibTeX (.bib).
 ¿Cómo funciona y para qué la usarás?
 La usarás en src/processing/data_reader.py para abrir los archivos .bib que descargues.
 Convierte cada entrada del archivo (cada @article, @inproceedings, etc.) en un diccionario de Python, lo que facilita enormemente su manipulación. Ejemplo: {'title': '...', 'author': '...', 'year': '...'}.
+
 numpy
 
 ¿Qué es? Es la librería fundamental para la computación numérica en Python. Proporciona un objeto de array multidimensional muy eficiente.
 ¿Cómo funciona y para qué la usarás?
 scikit-learn y scipy dependen de NumPy. Cuando conviertas los resúmenes (abstracts) en vectores numéricos, estos serán almacenados en arrays de NumPy.
 Es la base para cualquier operación matemática o matricial que necesites, especialmente en el clustering.
+
 scikit-learn
 
 ¿Qué es? Es una de las librerías más importantes para el Machine Learning en Python.
@@ -99,6 +113,7 @@ scikit-learn
 Procesamiento de texto: La usarás para convertir los resúmenes en vectores numéricos que los algoritmos puedan entender. La técnica más común es TF-IDF (TfidfVectorizer), que valora las palabras no solo por su frecuencia, sino también por su importancia en el conjunto de documentos.
 Clustering: Contiene una implementación optimizada del clustering aglomerativo (AgglomerativeClustering), que puedes usar como referencia o directamente para tu análisis.
 Métricas: Te permite calcular la distancia (similitud) entre los documentos de manera eficiente (pairwise_distances).
+
 nltk (Natural Language Toolkit)
 
 ¿Qué es? Una librería para el Procesamiento del Lenguaje Natural (PLN).
@@ -107,6 +122,7 @@ La usarás en src/processing/text_preprocessor.py para "limpiar" el texto de los
 Tokenization: Dividir el texto en palabras.
 Stop Words Removal: Eliminar palabras comunes que no aportan significado (como "the", "a", "is" en inglés, o "el", "la", "y" en español).
 Stemming/Lemmatization: Reducir las palabras a su raíz (p. ej., "computación" y "computacional" se convierten en "comput").
+
 matplotlib
 
 ¿Qué es? Es la librería más popular para crear gráficos y visualizaciones estáticas en Python.
@@ -115,6 +131,7 @@ La usarás en src/visualization/plotter.py para:
 Crear gráficos de barras para las estadísticas (ej. top autores).
 Generar gráficos de líneas para comparar el rendimiento (tiempo vs. tamaño de entrada) de tus algoritmos de ordenamiento.
 Dibujar los dendrogramas resultantes del clustering.
+
 scipy
 
 ¿Qué es? Una librería para computación científica y técnica, construida sobre NumPy.
@@ -132,6 +149,44 @@ Es la herramienta adecuada porque estas páginas cargan su contenido de forma di
 
 Advertencia importante: Los scripts de scraping son frágiles. Si ScienceDirect o ACM cambian el diseño de su página (algo que ocurre con frecuencia), el script dejará de funcionar y necesitará ser actualizado. Además, 
 el proceso puede ser lento y está sujeto a medidas de seguridad como CAPTCHAs, que podrían detener la automatización.
+
+seaborn
+
+Propósito: Biblioteca de visualización estadística basada en matplotlib
+Uso en el proyecto: Creación de mapas de calor para visualizar matrices de similitud y gráficos de distribución para comparar algoritmos
+Ventajas: Proporciona visualizaciones de alta calidad con un estilo más moderno y mejores valores predeterminados que matplotlib básico
+
+regex
+
+Propósito: Implementación avanzada de expresiones regulares
+Uso en el proyecto: Normalización y limpieza de texto para los algoritmos de similitud
+Ventajas: Más potente que el módulo re estándar de Python, con soporte para características adicionales
+
+gensim
+
+Propósito: Biblioteca para modelado de temas y procesamiento de lenguaje natural
+Uso en el proyecto: Implementación del algoritmo de similitud basado en Word2Vec/GloVe
+Ventajas: Proporciona acceso a modelos pre-entrenados de embedding de palabras y herramientas para trabajar con ellos
+Dependencias internas: numpy, scipy, smart_open
+
+sentence-transformers
+
+Propósito: Biblioteca para generar embeddings densos de frases/párrafos usando modelos transformer
+Uso en el proyecto: Implementación del algoritmo de similitud basado en BERT
+Ventajas: Simplifica el uso de modelos BERT para tareas de similitud textual
+Dependencias internas: transformers, torch, numpy, scikit-learn, tqdm, sentence-transformers
+
+torch (instalado automáticamente con sentence-transformers)
+
+Propósito: Framework de aprendizaje profundo PyTorch
+Uso en el proyecto: Backend para los modelos de transformer
+Ventajas: Biblioteca de redes neuronales eficiente y flexible
+
+transformers (instalado automáticamente con sentence-transformers)
+
+Propósito: Biblioteca de Hugging Face para modelos de lenguaje preentrenados
+Uso en el proyecto: Proporciona los modelos BERT utilizados por sentence-transformers
+Ventajas: Acceso a cientos de modelos de lenguaje estado del arte
 
 SOLUCION SCRAPPING CON LOGIN:
 
@@ -190,3 +245,157 @@ field_cols = [col for col in df_cleaned.columns if col not in special_cols]
 for col in field_cols:
     # Convertir todo a string, excepto los valores None
     df_cleaned[col] = df_cleaned[col].apply(lambda x: str(x) if x is not None else None)
+
+
+EXPLICACION REQUERIMIENTO 2: 
+Explanation of the Similarity Analysis Implementation
+Module Structure Overview
+La implementación consta de los siguientes módulos:
+
+Classic Algorithms Module (similarity/classic_algorithms.py):
+
+Implementa cuatro algoritmos clásicos de similitud textual
+Incluye explicaciones detalladas del funcionamiento matemático de cada algoritmo
+Proporciona funciones para visualizar y entender el proceso paso a paso
+AI Algorithms Module (similarity/ai_algorithms.py):
+
+Implementa dos algoritmos de similitud basados en IA
+Maneja dependencias automáticamente
+Incluye explicaciones sobre cómo funcionan los modelos de embedding
+Analyzer Module (similarity/analyzer.py):
+
+Integra todos los algoritmos en una interfaz unificada
+Permite realizar comparaciones entre múltiples textos
+Genera resultados detallados y matrices de similitud
+Visualizer Module (similarity/visualizer.py):
+
+Crea visualizaciones para interpretar los resultados
+Incluye mapas de calor, gráficos de barras y gráficos de violín
+Permite guardar las visualizaciones para análisis posterior
+Command-Line Interface (similarity_analyzer.py):
+
+Proporciona una interfaz de usuario para seleccionar artículos y algoritmos
+Maneja la carga de datos y presentación de resultados
+Guía al usuario a través del proceso de análisis
+Detailed Explanation of Algorithms
+Algoritmos Clásicos:
+Distancia de Levenshtein (Edit Distance):
+
+Funcionamiento: Mide el número mínimo de operaciones (inserción, eliminación, sustitución) necesarias 
+para transformar un texto en otro.
+Enfoque matemático: Utiliza programación dinámica para construir una matriz donde cada celda (i,j) 
+representa la distancia entre los primeros i caracteres del texto 1 y los primeros j caracteres 
+del texto 2.
+Fórmula principal: d[i,j] = min(d[i-1,j] + 1, d[i,j-1] + 1, d[i-1,j-1] + costo), donde el costo 
+es 0 si los caracteres son iguales, 1 si son diferentes.
+Normalización: La similitud se calcula como 1 - (distancia / max(len(text1), len(text2))).
+Características: Sensible a pequeños cambios; bueno para detectar errores tipográficos y variaciones 
+ortográficas.
+Similitud de Jaccard:
+
+Funcionamiento: Mide la proporción de elementos compartidos entre dos conjuntos.
+Enfoque matemático: Convierte cada texto en un conjunto de palabras únicas y calcula la 
+intersección y unión de estos conjuntos.
+Fórmula principal: J(A,B) = |A ∩ B| / |A ∪ B|, donde A y B son los conjuntos de palabras de 
+cada texto.
+Características: Ignora la frecuencia y el orden de las palabras; útil para detectar contenido 
+compartido independientemente de la estructura.
+Similitud del Coseno con TF-IDF:
+
+Funcionamiento: Representa los textos como vectores en un espacio multidimensional y mide el 
+coseno del ángulo entre ellos.
+Enfoque matemático:
+TF (Term Frequency): Frecuencia de una palabra en un documento.
+IDF (Inverse Document Frequency): Mide qué tan rara es una palabra en todo el corpus.
+TF-IDF = TF * IDF: Pondera las palabras según su importancia relativa.
+Fórmula principal: cos(θ) = (A·B)/(||A||·||B||), donde A y B son vectores TF-IDF.
+Características: Tiene en cuenta la importancia relativa de cada palabra; ideal para documentos 
+de diferente longitud.
+Similitud de Jaro-Winkler:
+
+Funcionamiento: Mide la similitud entre cadenas basándose en el número y orden de caracteres 
+comunes, dando más importancia a los prefijos iguales.
+Enfoque matemático:
+Similitud de Jaro: sim_j = 1/3 * (m/|s1| + m/|s2| + (m-t)/m), donde m es el número de 
+caracteres coincidentes y t es el número de transposiciones.
+Jaro-Winkler: sim_jw = sim_j + l*p*(1-sim_j), donde l es la longitud del prefijo común (máx. 4) 
+y p es un factor de escala (normalmente 0.1).
+Características: Especialmente útil para comparar nombres o términos cortos donde coincidencias 
+al principio son más significativas.
+Algoritmos basados en IA:
+Word Embeddings (Word2Vec/GloVe):
+
+Funcionamiento: Utiliza vectores densos pre-entrenados que representan palabras en un espacio 
+semántico.
+Enfoque técnico:
+Cada palabra se representa como un vector de 300 dimensiones.
+Los vectores capturan relaciones semánticas (ej: "rey - hombre + mujer ≈ reina").
+Para un texto completo, se calcula el promedio de los vectores de todas las palabras.
+Se mide la similitud del coseno entre los vectores promedio de dos textos.
+Características: Captura relaciones semánticas entre palabras; puede identificar similitud 
+conceptual incluso cuando los textos usan palabras diferentes.
+Sentence Transformers (BERT):
+
+Funcionamiento: Utiliza modelos de lenguaje basados en la arquitectura Transformer (como BERT) 
+para generar embeddings contextuales de textos completos.
+Enfoque técnico:
+El texto completo se procesa a través de un modelo pre-entrenado de transformers.
+El modelo tiene en cuenta el contexto completo y las relaciones entre palabras.
+Genera un único vector de embedding para toda la frase o párrafo.
+Calcula la similitud del coseno entre los embeddings de dos textos.
+Características: Considera el contexto completo; captura mejor la semántica de frases enteras; 
+entiende matices y significados más complejos.
+Diferencias Clave entre Algoritmos Clásicos y de IA
+Representación:
+
+Algoritmos clásicos: Utilizan representaciones simples como conjuntos de palabras o vectores 
+de frecuencia.
+Algoritmos de IA: Utilizan representaciones densas que capturan significado semántico.
+Contexto:
+
+Algoritmos clásicos: No consideran el contexto o lo hacen de manera limitada (TF-IDF).
+Algoritmos de IA: Pueden entender el contexto de las palabras (especialmente BERT).
+Sinónimos y relaciones:
+
+Algoritmos clásicos: No reconocen sinónimos ni relaciones semánticas.
+Algoritmos de IA: Pueden detectar similitud entre textos que usan palabras diferentes 
+pero relacionadas.
+Complejidad computacional:
+
+Algoritmos clásicos: Generalmente más rápidos y con menos requisitos de recursos.
+Algoritmos de IA: Requieren más recursos computacionales y pueden ser más lentos.
+Uso del Sistema
+Preparación de Datos:
+
+El sistema usa el archivo CSV de artículos generado por el pipeline principal
+Necesita las columnas 'title' y 'abstract' para funcionar
+Interfaz de Usuario:
+
+Selección interactiva de artículos a comparar
+Selección de algoritmos a utilizar
+Visualización de resultados y explicaciones
+Resultados:
+
+Matrices de similitud para cada algoritmo
+Visualizaciones comparativas
+Explicaciones detalladas del funcionamiento de cada algoritmo
+Archivo JSON con todos los resultados para análisis posterior
+Interpretación:
+
+Valores de similitud entre 0 (sin similitud) y 1 (idénticos)
+Comparación entre diferentes algoritmos para identificar patrones
+Visualización de distribuciones para entender el comportamiento de cada algoritmo
+Cómo Ejecutar el Análisis
+Para ejecutar el análisis de similitud:
+
+Primero, ejecute el pipeline principal para obtener los datos de artículos:
+
+Luego, ejecute el analizador de similitud:
+
+Siga las instrucciones interactivas para seleccionar artículos y algoritmos.
+
+Revise los resultados en el directorio de salida especificado.
+
+Este sistema proporciona una herramienta completa para entender la similitud textual entre 
+abstracts de artículos científicos, utilizando tanto métodos clásicos como técnicas avanzadas 
+de IA.

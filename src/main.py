@@ -1,13 +1,13 @@
-from processing.data_reader_bib import load_and_normalize_bib_files
-from processing.data_cleaner_to_bib import unify_and_deduplicate
+from processing.data_reader import load_and_normalize_bib_files
+from processing.data_cleaner import unify_and_deduplicate
 
 # --- Configuración de Rutas ---
 # Define las rutas relativas para que el script se pueda ejecutar desde la raíz del proyecto
 RAW_DATA_DIR = 'data/raw'
 PROCESSED_DATA_DIR = 'data/processed'
 
-UNIQUE_ENTRIES_FILE = f'{PROCESSED_DATA_DIR}/unique_entries.bib'
-DUPLICATE_ENTRIES_FILE = f'{PROCESSED_DATA_DIR}/duplicate_entries.bib'
+UNIQUE_ENTRIES_FILE = f'{PROCESSED_DATA_DIR}/unique_entries.csv'
+DUPLICATE_ENTRIES_FILE = f'{PROCESSED_DATA_DIR}/duplicate_entries.csv'
 
 
 def main():

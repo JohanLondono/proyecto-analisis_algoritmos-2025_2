@@ -36,7 +36,7 @@ def main():
     
     # Llama a las funciones de scraping que necesites. Puedes comentar las que no quieras usar.
     #scrape_acm(SEARCH_QUERY, RAW_DATA_DIR)
-    scrape_ieee(SEARCH_QUERY, RAW_DATA_DIR)
+    #scrape_ieee(SEARCH_QUERY, RAW_DATA_DIR)
     
     print("\n--- Proceso de descarga finalizado. ---")
 
