@@ -45,3 +45,28 @@ def load_and_normalize_bib_files(directory_path: str) -> pd.DataFrame:
     print(f"Se cargaron un total de {len(df)} registros de {len(os.listdir(directory_path))} archivos.")
     
     return df
+
+
+def load_processed_data(file_path: str = None) -> pd.DataFrame:
+    """
+    Carga los datos procesados desde un archivo CSV.
+    
+    Args:
+        file_path (str, opcional): Ruta al archivo CSV procesado. Si no se proporciona,
+                                   se usa el archivo por defecto en data/processed/unique_entries.csv.
+                                   
+    Returns:
+        pd.DataFrame: Un DataFrame con los datos procesados.
+                      Lanza FileNotFoundError si el archivo no existe.
+    """
+    if file_path is None:
+        file_path = 'data/processed/unique_entries.csv'
+    
+    if not os.path.isfile(file_path):
+        raise FileNotFoundError(f"El archivo de datos procesados '{file_path}' no existe.")
+    
+    # Cargar los datos desde el CSV
+    df = pd.read_csv(file_path)
+    print(f"Se cargaron {len(df)} registros del archivo {file_path}")
+    
+    return df

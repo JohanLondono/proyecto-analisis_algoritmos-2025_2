@@ -15,6 +15,19 @@ from typing import Callable
 # Asegurar que los módulos del proyecto sean accesibles
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+# Verificación inicial de recursos NLTK (especialmente punkt_tab)
+try:
+    from src.nltk_resources import check_nltk_resources, ensure_punkt_tab
+    
+    # Intentar garantizar que punkt_tab esté disponible
+    punkt_tab_available = ensure_punkt_tab()
+    if not punkt_tab_available:
+        print("\n⚠️ El recurso 'punkt_tab' no está disponible.")
+        print("   Esto puede causar errores en algunas funcionalidades.")
+        print("   Por favor, ejecute: python download_punkt_tab.py")
+except ImportError:
+    pass
+
 # Importaciones para procesamiento de datos
 from src.processing.data_reader import load_and_normalize_bib_files
 from src.processing.data_cleaner import unify_and_deduplicate
@@ -26,6 +39,8 @@ from src.scraping.scrapers import scrape_acm, scrape_ieee
 # (Importaciones condicionales para evitar errores si faltan dependencias)
 similarity_analyzer_available = False
 word_frequency_analyzer_available = False
+sorting_module_available = False
+clustering_module_available = False
 
 try:
     from src.similarity_analyzer import main as run_similarity_analysis
@@ -36,6 +51,18 @@ except ImportError:
 try:
     from src.word_frequency_analyzer import main as run_word_frequency_analysis
     word_frequency_analyzer_available = True
+except ImportError:
+    pass
+
+try:
+    from src.sorting import run_sorting_activity
+    sorting_module_available = True
+except ImportError:
+    pass
+
+try:
+    from src.clustering import run_clustering_activity
+    clustering_module_available = True
 except ImportError:
     pass
 
@@ -194,6 +221,30 @@ def run_word_frequency():
     except Exception as e:
         print(f"\n❌ Error al ejecutar el análisis de frecuencia de palabras: {e}")
 
+
+def run_clustering():
+    """
+    Ejecuta el análisis de clustering jerárquico.
+    """
+    print("\n=== ANÁLISIS DE CLUSTERING JERÁRQUICO ===")
+    
+    if not clustering_module_available:
+        print("\n❌ El módulo de clustering jerárquico no está disponible.")
+        print("Asegúrate de instalar todas las dependencias necesarias.")
+        print("Puedes instalar las dependencias con: pip install scipy scikit-learn matplotlib nltk")
+        return
+        
+    if not check_csv_exists():
+        return
+        
+    # Ejecutar el análisis de clustering jerárquico
+    try:
+        run_clustering_activity()
+    except Exception as e:
+        print(f"\n❌ Error al ejecutar el análisis de clustering jerárquico: {e}")
+        import traceback
+        traceback.print_exc()
+
 def show_menu():
     """
     Muestra el menú principal y maneja la selección del usuario.
@@ -207,6 +258,8 @@ def show_menu():
         print("2. Realizar web scraping y procesamiento")
         print("3. Análisis de similitud textual")
         print("4. Análisis de frecuencia de palabras")
+        print("5. Actividad de ordenamiento")
+        print("6. Clustering jerárquico de abstracts")
         print("0. Salir")
         
         try:
@@ -223,6 +276,10 @@ def show_menu():
                 run_similarity()
             elif choice == 4:
                 run_word_frequency()
+            elif choice == 5:
+                run_sorting_activity()
+            elif choice == 6:
+                run_clustering()
             else:
                 print("\n❌ Opción no válida. Por favor, seleccione una opción del menú.")
                 
@@ -245,8 +302,9 @@ def main():
     
     parser = argparse.ArgumentParser(description='Sistema de Análisis de Artículos Científicos')
     
-    parser.add_argument('--mode', type=str, choices=['process', 'scrape', 'similarity', 'frequency'],
-                      help='Modo de ejecución: procesar datos, hacer scraping, analizar similitud o frecuencia')
+    parser.add_argument('--mode', type=str, 
+                      choices=['process', 'scrape', 'similarity', 'frequency', 'sorting', 'clustering'],
+                      help='Modo de ejecución: procesar datos, hacer scraping, analizar similitud, frecuencia, ejecutar ordenamiento o clustering jerárquico')
                       
     parser.add_argument('--query', type=str, 
                       help='Consulta de búsqueda para el web scraping (solo con --mode=scrape)')
@@ -270,6 +328,10 @@ def main():
             run_similarity()
         elif args.mode == 'frequency':
             run_word_frequency()
+        elif args.mode == 'sorting':
+            run_sorting_activity()
+        elif args.mode == 'clustering':
+            run_clustering()
     else:
         # Si no hay argumentos, mostrar el menú interactivo
         show_menu()
